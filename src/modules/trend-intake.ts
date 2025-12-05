@@ -33,6 +33,7 @@ export async function fetchTiktokTrends(
     // Launch browser
     browser = await chromium.launch({
       headless: env.TIKTOK_SCRAPER_HEADLESS,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
 
     page = await browser.newPage({

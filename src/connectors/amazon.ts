@@ -43,6 +43,7 @@ export class AmazonConnector implements ProductDiscoveryConnector {
       if (!this.browser) {
         this.browser = await chromium.launch({
           headless: env.TIKTOK_SCRAPER_HEADLESS !== false,
+          args: ['--no-sandbox', '--disable-setuid-sandbox'],
           timeout: 30000,
         });
       }
